@@ -45,6 +45,17 @@ window.SORPRESAS = {
     'De todos los lugares, me quedo con cualquiera donde estés tú.',
   ],
 
+  /* Mensajes del jardín: uno cada vez que florece una flor, en orden.
+     El jardín está en la jardinera frente a la ventana izquierda de la cabaña. */
+  jardin: [
+    'Las cosas lindas crecen así: de a poquito, con cariño, todos los días.',
+    'Esta flor existe porque tú la cuidaste. Como tantas cosas buenas.',
+    'Dicen que las plantas crecen mejor cuando les hablan bonito. Tú sabes de eso.',
+    'Una flor nueva en el jardín. Y el jardín más lindo es el que tiene a su jardinera.',
+    'Tú cuidas lo que quieres, y se nota.',
+    'Si alguna vez dudas de lo que puedes hacer crecer, mira este jardín.',
+  ],
+
   /* Cuántas luciérnagas llenan el frasco. */
   luciernagasDelFrasco: 20,
 };
