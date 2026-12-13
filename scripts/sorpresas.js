@@ -15,8 +15,7 @@ window.SORPRESAS = {
     { desde: '12-18', hasta: '12-30', efectos: ['nieve', 'guirnalda'], mensaje: '' },
     { desde: '12-31', hasta: '01-01', efectos: ['fuegos'], mensaje: 'Feliz año nuevo, juntos' },
     { desde: '02-14', hasta: '02-14', efectos: ['corazones'], mensaje: 'Feliz día de los enamorados' },
-    // Su cumpleaños (cambia la fecha y borra las dos barras):
-    // { desde: '05-20', hasta: '05-20', efectos: ['fuegos', 'corazones'], mensaje: '¡Feliz cumpleaños, Antonia!' },
+    { desde: '05-31', hasta: '05-31', efectos: ['fuegos', 'corazones'], mensaje: '¡Feliz cumpleaños, Antonia!' },
   ],
 
   /* Lo que deja el conejo: uno por día, en orden, y luego vuelve a empezar.
