@@ -1,0 +1,1 @@
+Copia aquí tus canciones .mp3 y agrégalas a "playlist" en scripts/config.js.

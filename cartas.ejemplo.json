@@ -1,0 +1,15 @@
+[
+  {
+    "id": "bienvenida",
+    "primera": true,
+    "titulo": "Bienvenida a nuestro pequeño universo",
+    "fecha": "2026-11-05",
+    "mensaje": "Antonia:\n\nTodo esto lo hice para ti.\n\nEl sauce con nuestros apodos tallados, la cabaña con la luz encendida, el arroyo, el buzón: cada rincón existe porque quería que tuvieras un lugar seguro al que volver cuando quieras. Un día lindo, un día pesado, o solo porque sí.\n\nPuedes poner música, escuchar el bosque o entrar a la cabaña, que adentro estamos nosotros dos frente al fuego. Mira con calma y toca lo que te dé curiosidad: hay varias sorpresas escondidas.\n\nEn el buzón te iré dejando cartas. Cuando veas un sobre flotando, es que te escribí algo nuevo.\n\nBienvenida a casa."
+  },
+  {
+    "id": "para-un-dia-cualquiera",
+    "titulo": "Para un día cualquiera",
+    "fecha": "2026-12-06",
+    "mensaje": "Esta carta no tiene una ocasión especial, y me gusta que sea así.\n\nSolo quería que supieras que pienso en ti en los días normales: cuando pasa algo chistoso y quiero contártelo, cuando suena una canción, cuando no pasa nada.\n\nSi hoy fue un día largo, siéntate un rato frente al fuego. Los gatos ya te guardaron el puesto."
+  }
+]

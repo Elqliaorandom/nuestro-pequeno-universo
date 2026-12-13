@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nuestro pequeño universo ♡</title>
+<meta name="description" content="Un pequeño mundo que es solo nuestro.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0a26">
+<link rel="icon" href="assets/images/ui/favicon.png">
+<link rel="preload" href="assets/fonts/PixelifySans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=4">
+</head>
+<body>
+
+<div id="carga" role="status">
+  <div class="carga-corazon" aria-hidden="true"></div>
+  <p id="carga-texto">Encendiendo las estrellas…</p>
+</div>
+
+<script>
+/* Si algo falla al arrancar, se lee en la pantalla de carga en vez de quedar pegada. */
+(function () {
+  window.NU = window.NU || {};
+  function aviso(t) {
+    if (window.NU.listo) return;
+    var p = document.getElementById('carga-texto'), c = document.getElementById('carga');
+    if (p) p.textContent = t;
+    if (c) c.classList.add('con-aviso');
+  }
+  window.NU.aviso = aviso;
+  window.NU.sinConfig = 'No se pudo leer scripts/config.js. Comprueba que el archivo existe y que no le falta una coma o una comilla.';
+  window.addEventListener('error', function (e) {
+    var src = (e.target && e.target.src) || e.filename || '';
+    if (/config\.js/.test(src)) {
+      window.NU.fallo = true;
+      aviso(window.NU.sinConfig + (e.lineno ? ' (línea ' + e.lineno + ': ' + e.message + ')' : ''));
+    } else if (e.message && !window.NU.fallo) {
+      aviso(window.CONFIG ? 'Algo falló: ' + e.message + ' (' + src.split('/').pop() + ':' + e.lineno + ')' : window.NU.sinConfig);
+    } else if (e.target && e.target.tagName === 'SCRIPT') {
+      aviso('No se pudo cargar ' + src.split('/').slice(-2).join('/') + '. Revisa que esté en su carpeta.');
+    }
+  }, true);
+  window.addEventListener('unhandledrejection', function (e) {
+    aviso('Algo falló: ' + ((e.reason && e.reason.message) || e.reason));
+  });
+  setTimeout(function () {
+    var c = document.getElementById('carga');
+    if (!window.NU.listo && c && !c.classList.contains('con-aviso')) aviso('Está tardando más de lo normal… prueba recargar con Ctrl+F5.');
+  }, 15000);
+})();
+</script>
+
+<main id="mundo" aria-label="Paisaje nocturno: un sauce, una cabaña y un buzón">
+  <canvas id="escena" aria-hidden="true"></canvas>
+  <div id="puntos">
+    <button id="hit-corazon" class="hit" type="button" aria-label="Corazón tallado en el sauce"></button>
+    <button id="hit-cabana" class="hit" type="button" aria-label="Entrar a la cabaña"></button>
+    <button id="hit-buzon" class="hit" type="button" aria-label="Abrir el buzón">
+      <span id="sobre-flotante" hidden><img src="assets/images/ui/sobre.png" alt=""><b id="sobre-num" class="insignia"></b></span>
+    </button>
+  </div>
+</main>
+
+<p id="mensaje" aria-live="polite"></p>
+
+<nav id="hud" aria-label="Controles" hidden>
+  <button id="hud-plegar" type="button" aria-expanded="true" aria-controls="hud-barra" aria-label="Ocultar la barra" title="Mostrar u ocultar la barra (H)"><i class="ico i-abajo"></i></button>
+  <div id="hud-barra" class="marco">
+    <button id="btn-musica" class="hud-btn" type="button" aria-expanded="false" aria-controls="panel-musica"><i class="ico i-musica"></i><span>Música</span></button>
+    <button id="btn-bosque" class="hud-btn" type="button" aria-expanded="false" aria-controls="panel-bosque"><i class="ico i-bosque"></i><span>Bosque</span></button>
+    <button id="btn-cartas" class="hud-btn" type="button" aria-expanded="false" aria-controls="panel-cartas"><i class="ico i-cartas"></i><span>Cartas</span><b id="cartas-num" class="insignia" hidden></b></button>
+  </div>
+</nav>
+
+<section id="panel-musica" class="panel marco" aria-label="Música" hidden>
+  <header><h2>Música</h2><button class="cerrar" type="button" aria-label="Cerrar música"><i class="ico i-cerrar"></i></button></header>
+  <div id="spotify" hidden></div>
+  <div id="reproductor">
+    <div class="sonando"><strong id="mus-titulo">Elige una canción</strong><span id="mus-artista"></span></div>
+    <input id="mus-progreso" type="range" min="0" max="1000" value="0" aria-label="Avance de la canción">
+    <div class="tiempos" aria-hidden="true"><span id="mus-t">0:00</span><span id="mus-d">0:00</span></div>
+    <div class="mandos">
+      <button id="mus-aleatorio" type="button" aria-pressed="false" aria-label="Orden aleatorio"><i class="ico i-aleatorio"></i></button>
+      <button id="mus-ant" type="button" aria-label="Canción anterior"><i class="ico i-anterior"></i></button>
+      <button id="mus-play" type="button" aria-label="Reproducir"><i class="ico i-play"></i></button>
+      <button id="mus-sig" type="button" aria-label="Canción siguiente"><i class="ico i-siguiente"></i></button>
+      <button id="mus-repetir" type="button" aria-label="Repetir: no"><i class="ico i-repetir"></i></button>
+    </div>
+    <label class="vol"><i class="ico i-sonido"></i><input id="mus-vol" type="range" min="0" max="100" value="60" aria-label="Volumen de la música"></label>
+    <p id="mus-aviso" class="aviso" role="alert" hidden></p>
+    <ol id="mus-lista"></ol>
+  </div>
+</section>
+
+<section id="panel-bosque" class="panel marco" aria-label="Sonidos del bosque" hidden>
+  <header><h2>Bosque</h2><button class="cerrar" type="button" aria-label="Cerrar bosque"><i class="ico i-cerrar"></i></button></header>
+  <button id="bos-switch" class="switch" type="button" role="switch" aria-checked="false"><span>Escuchar el bosque</span><i></i></button>
+  <label class="vol"><i class="ico i-sonido"></i><input id="bos-vol" type="range" min="0" max="100" value="50" aria-label="Volumen del bosque"></label>
+  <div id="bos-chips" class="chips" role="group" aria-label="Sonidos"></div>
+</section>
+
+<section id="panel-cartas" class="panel marco" aria-label="Cartas" hidden>
+  <header><h2>Cartas</h2><button class="cerrar" type="button" aria-label="Cerrar cartas"><i class="ico i-cerrar"></i></button></header>
+  <ul id="cartas-lista"></ul>
+</section>
+
+<div id="redondos" hidden>
+  <button id="btn-silencio" class="redondo marco" type="button" aria-pressed="false" aria-label="Silenciar todo" title="Silenciar todo"><i class="ico i-sonido"></i></button>
+  <button id="btn-ajustes" class="redondo marco" type="button" aria-expanded="false" aria-controls="menu-ajustes" aria-label="Ajustes" title="Ajustes"><i class="ico i-ajustes"></i></button>
+  <div id="menu-ajustes" class="marco" hidden>
+    <button id="aj-pantalla" type="button"><i class="ico i-pantalla"></i><span>Pantalla completa</span></button>
+    <button id="aj-ocultar" type="button"><i class="ico i-abajo"></i><span>Ocultar controles</span></button>
+  </div>
+</div>
+
+<div id="carta" role="dialog" aria-modal="true" aria-labelledby="carta-titulo" hidden>
+  <div id="carta-sobre" aria-hidden="true"><img class="s1" src="assets/images/ui/sobre.png" alt=""><img class="s2" src="assets/images/ui/sobre-abierto.png" alt=""></div>
+  <article id="carta-papel">
+    <button id="carta-cerrar" class="cerrar" type="button" aria-label="Cerrar la carta"><i class="ico i-cerrar"></i></button>
+    <div id="carta-hoja" tabindex="0">
+      <time id="carta-fecha"></time>
+      <h2 id="carta-titulo"></h2>
+      <div id="carta-texto"></div>
+      <p id="carta-firma"></p>
+    </div>
+  </article>
+</div>
+
+<section id="interior" aria-label="Dentro de la cabaña" hidden>
+  <div id="sala"><canvas id="sala-lienzo" width="480" height="270" aria-hidden="true"></canvas><div id="sala-puntos"></div></div>
+  <button id="int-salir" class="marco" type="button"><i class="ico i-salir"></i><span>Salir</span></button>
+  <div id="int-sonido">
+    <button id="int-altavoz" class="redondo marco" type="button" aria-expanded="false" aria-controls="int-caja" aria-label="Sonido de la sala"><i class="ico i-silencio"></i></button>
+    <div id="int-caja" class="marco" hidden><button id="int-fuego" class="switch" type="button" role="switch" aria-checked="false"><span>Sonido del fuego</span><i></i></button></div>
+  </div>
+</section>
+
+<section id="juego" role="dialog" aria-modal="true" aria-label="Salto al cielo" hidden>
+  <div id="juego-marco">
+    <canvas id="juego-lienzo" width="160" height="240" aria-hidden="true"></canvas>
+    <div id="juego-hud" aria-hidden="true"><span id="jg-metros">0 m</span><span id="jg-cora">0</span></div>
+    <div id="juego-tarjeta">
+      <h2 id="jg-titulo">Salto al cielo</h2>
+      <p id="jg-texto"></p>
+      <p id="jg-mejor"></p>
+      <button id="jg-jugar" class="principal" type="button">Jugar</button>
+      <button id="jg-salir" type="button">Salir</button>
+    </div>
+  </div>
+  <button id="jg-cerrar" class="cerrar" type="button" aria-label="Salir del juego"><i class="ico i-cerrar"></i></button>
+</section>
+
+<noscript>Esta página necesita JavaScript para encender las estrellas.</noscript>
+<script src="scripts/config.js?v=4"></script>
+<script src="scripts/sorpresas.js?v=4"></script>
+<script src="scripts/scene.js?v=4"></script>
+<script src="scripts/audio.js?v=4"></script>
+<script src="scripts/letters.js?v=4"></script>
+<script src="scripts/interior.js?v=4"></script>
+<script src="scripts/game.js?v=4"></script>
+<script src="scripts/critters.js?v=4"></script>
+<script src="scripts/events.js?v=4"></script>
+<script src="scripts/fishing.js?v=4"></script>
+<script src="script.js?v=4"></script>
+</body>
+</html>
