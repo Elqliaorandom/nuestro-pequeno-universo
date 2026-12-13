@@ -1,0 +1,22 @@
+[
+  {
+    "id": "perdon-por-ese-dia",
+    "titulo": "Perdón por ser un tonto",
+    "fecha": "2026-12-13",
+    "mensaje": "Antonia:\n\nEsta carta es corta, pero la escribí con todo el corazón.\n\nPerdóname por ser un tonto el viernes. Tú no merecías eso, y menos ese día.\n\nY quiero decirte que estoy muy orgulloso de ti. Te vi esforzarte todo el semestre, y lo que lograste es completamente tuyo. Eres capaz, dedicada y brillante, y me encanta verte cumplir lo que te propones.\n\nGracias por tenerme paciencia y por quererme incluso cuando me equivoco. Voy a seguir aprendiendo a cuidarte como mereces.\n\nTe quiero muchísimo.",
+    "firma": "Tu tonto que está muy orgulloso de ti, Kistofer ♡"
+  },
+  {
+    "id": "bienvenida",
+    "primera": true,
+    "titulo": "Bienvenida a nuestro pequeño universo",
+    "fecha": "2026-11-05",
+    "mensaje": "Antonia:\n\nTodo esto lo hice para ti.\n\nEl sauce con nuestros apodos tallados, la cabaña con la luz encendida, el arroyo, el buzón: cada rincón existe porque quería que tuvieras un lugar seguro al que volver cuando quieras. Un día lindo, un día pesado, o solo porque sí.\n\nPuedes poner música, escuchar el bosque o entrar a la cabaña, que adentro estamos nosotros dos frente al fuego. Mira con calma y toca lo que te dé curiosidad: hay varias sorpresas escondidas.\n\nEn el buzón te iré dejando cartas. Cuando veas un sobre flotando, es que te escribí algo nuevo.\n\nBienvenida a casa."
+  },
+  {
+    "id": "para-un-dia-cualquiera",
+    "titulo": "Para un día cualquiera",
+    "fecha": "2026-12-06",
+    "mensaje": "Esta carta no tiene una ocasión especial, y me gusta que sea así.\n\nSolo quería que supieras que pienso en ti en los días normales: cuando pasa algo chistoso y quiero contártelo, cuando suena una canción, cuando no pasa nada.\n\nSi hoy fue un día largo, siéntate un rato frente al fuego. Los gatos ya te guardaron el puesto."
+  }
+]

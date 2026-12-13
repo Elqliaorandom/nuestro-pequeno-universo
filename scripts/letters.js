@@ -20,8 +20,13 @@
   };
   const sinLeer = () => L.lista.filter((c) => !leidas.has(c.id));
   const bienvenida = () => L.lista.find((c) => c.primera === true) || L.lista.find((c) => c.id === C.cartaDeBienvenida) || L.lista[L.lista.length - 1];
-  /* La primera vez: la de bienvenida. Después: la más reciente. */
-  L.siguiente = () => (L.lista.some((c) => leidas.has(c.id)) ? L.lista[0] : bienvenida());
+  /* Primero la de bienvenida; después, la más reciente que falte por leer; si ya leyó todas, la más reciente. */
+  L.siguiente = () => {
+    const pendientes = sinLeer();
+    if (!pendientes.length) return L.lista[0];
+    const b = bienvenida();
+    return pendientes.includes(b) ? b : pendientes[0];
+  };
 
   function pintar() {
     const n = sinLeer().length, b = $('cartas-num'), s = $('sobre-flotante');
